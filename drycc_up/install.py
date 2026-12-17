@@ -249,7 +249,7 @@ def install_topolvm():
         conn.put(os.path.join(INVENTORY, "kubernetes", "topolvm.yaml"), "/tmp")
         result = run_script(
             conn,
-            "curl -Ls https://drycc-mirrors.drycc.cc/topolvm/topolvm/releases|grep /topolvm/topolvm/releases/tag/",
+            "curl -Ls https://mirrors.drycc.cc/topolvm/topolvm/releases|grep /topolvm/topolvm/releases/tag/",
             envs=None,
             warn=True,
             out_stream=open(os.devnull, 'w'),
@@ -263,7 +263,7 @@ def install_topolvm():
         if len(versions) == 0:
             raise ValueError("Cannot get the topolvm version")
         print("topolvm versions: ", versions)
-        url = "https://drycc-mirrors.drycc.cc/topolvm/topolvm/archive/refs/tags/{}.tar.gz".format(
+        url = "https://mirrors.drycc.cc/topolvm/topolvm/archive/refs/tags/{}.tar.gz".format(
             versions[0]
         )
         script = ";".join([
